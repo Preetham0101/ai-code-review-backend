@@ -1,5 +1,5 @@
 package com.preetham.aicodereview.config;
-
+import java.util.List;
 import com.preetham.aicodereview.security.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -31,8 +31,10 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
 
         CorsConfiguration configuration = new CorsConfiguration();
-
-        configuration.addAllowedOrigin("http://localhost:5173");
+        configuration.setAllowedOrigins(List.of(
+                "http://localhost:5173",
+                "https://preetham0101.github.io"
+        ));
         configuration.addAllowedMethod("*");
         configuration.addAllowedHeader("*");
         configuration.setAllowCredentials(true);
